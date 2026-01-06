@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Aashita ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #333;
+      overflow-x: hidden;
+    }
+    .page {
+      min-height: 100vh;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 15px;
+      text-align: center;
+    }
+    .page.active { display: flex; }
+    h1, h2 { color: #b3005e; }
+    .cake {
+      font-size: 120px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .cake:hover { transform: scale(1.1); }
+    .cut { animation: cutCake 1s forwards; }
+    @keyframes cutCake {
+      0% { transform: scale(1); }
+      50% { transform: scale(0.9) rotate(-5deg); }
+      100% { transform: scale(0) rotate(20deg); }
+    }
+    .card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 25px;
+      max-width: 900px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      animation: fadeIn 1.2s ease;
+    }
+    @keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1;} }
+    p { line-height: 1.8; font-size: 16px; }
+    .btn {
+      margin-top: 25px;
+      padding: 14px 35px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(45deg,#ff4d88,#ff85a2);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    img {
+      max-width: 280px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+    }
+    @keyframes float {
+      from { transform: translateY(0); opacity:1; }
+      to { transform: translateY(-110vh); opacity:0; }
+    }
+    #popup {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    #popup .card { max-width: 400px; }
+  </style>
+</head>
+<body>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="popup">
+  <div class="card">
+    <h2>I Love You ❤️</h2>
+    <p>You are my today, my tomorrow, and my always.</p>
+    <button class="btn" onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<section class="page active" id="page1">
+  <div class="card">
+    <h1>🎉 HAPPY BIRTHDAY AASHITA 🎉<br>❤️💌🎂</h1>
+    <p>Tap the cake to cut it 🎉</p>
+    <div class="cake" id="cake">🎂</div>
+  </div>
+</section>
+
+<section class="page" id="page2">
+  <div class="card">
+    <h2>For My Love ❤️</h2>
+    <p><strong>Happy birthday Aashita ❤️💌🎂</strong><br><br>
+    I hope you have a good day today, darling. You are my love and my happiness, always with you. You’ve become the sweetest secret of my heart.<br><br>
+    May your smile never fade, may your dreams come true, and may every moment of your life be filled with love and warmth. I’m grateful for you, for your presence. Today is special because you are special. Enjoy your day Aashita.<br><br>
+    That kiss on that day was truly special, a moment I can never forget. It was my first kiss, and it will always hold a very special place in my life. Every time we met, I enjoyed every single moment with you, laughed freely, and felt truly happy by your side. Those memories mean a lot to me.<br><br>
+    Always take care of your health. I want to see you smiling, strong, and happy always. You make my day brighter every time when I'm with you.<br><br>
+    I pray that all your dreams come true. <strong>Happy birthday again Aashita ❤️🌍💐</strong></p>
+    <button class="btn" onclick="goToPage(3)">Next ❤️</button>
+  </div>
+</section>
+
+<section class="page" id="page3">
+  <div class="card">
+    <h2>Blessings For You 🌸</h2>
+    <p>May God bless you with love, health, peace, and success always.</p>
+    <img src="IMG-20260106-WA0012.jpg" alt="Aashita" />
+    <button class="btn" onclick="openPopup()">Final Surprise 💖</button>
+  </div>
+</section>
+
+<script>
+  const cake = document.getElementById('cake');
+  cake.onclick = () => {
+    cake.classList.add('cut');
+    setTimeout(()=>goToPage(2),1000);
+  }
+  function goToPage(n){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+  }
+  function openPopup(){ document.getElementById('popup').style.display='flex'; }
+  function closePopup(){ document.getElementById('popup').style.display='none'; }
+  setInterval(()=>{
+    const h=document.createElement('div');
+    h.className='heart';
+    h.innerHTML='❤️';
+    h.style.left=Math.random()*100+'vw';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },500);
+</script>
+
+</body>
+</html>
